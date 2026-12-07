@@ -1,77 +1,8 @@
 [
  {
   "title": "최근 7일",
-  "range": "12.01~12.07",
+  "range": "12.02~12.08",
   "days": [
-   {
-    "date": "12.01",
-    "wd": "화요일",
-    "items": [
-     {
-      "chip": "매크로 지표",
-      "cls": "tag-macro",
-      "star": false,
-      "title": "미국 11월 댈러스 연은 제조업지수",
-      "result": "일반활동지수 6.8(10월 13.4, 전망 10.1~10.2 하회), 생산 4.4·신규 주문 -1.0으로 둔화."
-     },
-     {
-      "chip": "매크로 지표",
-      "cls": "tag-macro",
-      "star": false,
-      "title": "일본 10월 실업률",
-      "result": "실업률 2.4%로 전월과 동일, 유효구인배율 1.19배 유지."
-     },
-     {
-      "chip": "매크로 지표",
-      "cls": "tag-macro",
-      "star": false,
-      "title": "한국 11월 수출입 동향",
-      "result": "수출 $1,216.4억(+100.2%) 역대 최대, 무역수지 $486.1억 흑자."
-     },
-     {
-      "chip": "매크로 지표",
-      "cls": "tag-macro",
-      "star": false,
-      "title": "중국 11월 RatingDog(구 차이신) 제조업 PMI",
-      "result": "RatingDog 제조업 PMI 51.6(전월 52.0)으로 12개월 연속 확장, 신규·수출 주문 증가세 둔화."
-     },
-     {
-      "chip": "주요 이벤트·발언",
-      "cls": "tag-event",
-      "star": true,
-      "title": "AWS re:Invent 2026 개발자 기조연설",
-      "result": "새 AWS 앰플리파이·공유 키로 크루·프로젝트 C2 공개."
-     },
-     {
-      "chip": "매크로 지표",
-      "cls": "tag-macro",
-      "star": false,
-      "title": "유로존 11월 제조업 PMI 확정치",
-      "result": "제조업 PMI 확정치 53.0(속보치 52.9·10월 52.7)으로 54개월 최고."
-     },
-     {
-      "chip": "매크로 지표",
-      "cls": "tag-macro",
-      "star": false,
-      "title": "영국 11월 제조업 PMI 확정치",
-      "result": "제조업 PMI 확정치 53.0(속보치 52.7·10월 52.8)으로 5월 이후 최고."
-     },
-     {
-      "chip": "매크로 지표",
-      "cls": "tag-macro",
-      "star": true,
-      "title": "유로존 11월 소비자물가(CPI) 속보치",
-      "result": "CPI 속보치 전년 대비 3.7%(10월 4.0%, 전망 3.8~3.9% 하회), 근원 2.4%."
-     },
-     {
-      "chip": "매크로 지표",
-      "cls": "tag-macro",
-      "star": false,
-      "title": "미국 11월 S&P 글로벌 제조업 PMI 확정치",
-      "result": "제조업 PMI 확정치 53.8(속보치 54.5·10월 54.9)로 3월 이후 가장 약한 확장."
-     }
-    ]
-   },
    {
     "date": "12.02",
     "wd": "수요일",
@@ -396,68 +327,26 @@
       "result": "12월 예비치 55.7(11월 확정치 51.5, 전망 52.5~53.4 상회)."
      }
     ]
+   },
+   {
+    "date": "12.07",
+    "wd": "월요일",
+    "items": [
+     {
+      "chip": "매크로 지표",
+      "cls": "tag-macro",
+      "star": false,
+      "title": "유로존 3분기 GDP·고용(유로스타트)",
+      "result": null
+     }
+    ]
    }
   ]
  },
  {
   "title": "이전 7일",
-  "range": "11.24~11.30",
+  "range": "11.25~12.01",
   "days": [
-   {
-    "date": "11.24",
-    "wd": "화요일",
-    "items": [
-     {
-      "chip": "실적 발표",
-      "cls": "tag-earnings",
-      "star": false,
-      "title": "HPE FY26 4Q 실적(미국 장후)",
-      "result": "매출 $145.5억(약 19.5조원, 1달러=1,341원 기준, +50% YoY, 컨센서스 $144.7억 상회), 조정 EPS $1.43(컨센서스 $1.28 상회)."
-     },
-     {
-      "chip": "실적 발표",
-      "cls": "tag-earnings",
-      "star": false,
-      "title": "Zoom FY27 3Q 실적(미국 장후)",
-      "result": "매출 $12.9억(약 1.7조원, +4.9% YoY), 조정 EPS $1.59(컨센서스 $1.49~1.53 상회)."
-     },
-     {
-      "chip": "매크로 지표",
-      "cls": "tag-macro",
-      "star": false,
-      "title": "독일 11월 Ifo 기업경기지수",
-      "result": "11월 기업경기지수 90.6(10월 90.1 수정치, 예상 90.5 소폭 상회), 7개월 연속 상승·2023년 5월 이후 최고."
-     },
-     {
-      "chip": "실적 발표",
-      "cls": "tag-earnings",
-      "star": false,
-      "title": "Analog Devices FY26 4Q 실적(미국 장전)",
-      "result": "매출 $43.7억(약 5.9조원, +42% YoY), 조정 EPS $4.06(컨센서스 $3.90 상회)."
-     },
-     {
-      "chip": "실적 발표",
-      "cls": "tag-earnings",
-      "star": false,
-      "title": "Medtronic FY26 3Q 실적(미국 장전)",
-      "result": "FY27 2Q 매출 $93.6억(약 12.6조원, +4.5% YoY, 유기적 +6.5%), 컨센서스 $94.8억 하회."
-     },
-     {
-      "chip": "실적 발표",
-      "cls": "tag-earnings",
-      "star": false,
-      "title": "Best Buy FY27 3Q 실적(미국 장전)",
-      "result": "매출 $102.4억(약 13.7조원, +5.8% YoY), 조정 EPS $1.62(컨센서스 $1.48~1.49 상회)."
-     },
-     {
-      "chip": "매크로 지표",
-      "cls": "tag-macro",
-      "star": false,
-      "title": "미국 9월 S&P/케이스쉴러 주택가격지수",
-      "result": "9월 전국 주택가격 +2.1% YoY(8월과 동일), 20개 도시 +2.6%(예상 2.7% 소폭 하회), 10개 도시 +3.5%."
-     }
-    ]
-   },
    {
     "date": "11.25",
     "wd": "수요일",
@@ -682,6 +571,75 @@
       "star": false,
       "title": "미국 11월 시카고 PMI",
       "result": "시카고 PMI 57.4(전월 55.3, 전망 55.0 상회)."
+     }
+    ]
+   },
+   {
+    "date": "12.01",
+    "wd": "화요일",
+    "items": [
+     {
+      "chip": "매크로 지표",
+      "cls": "tag-macro",
+      "star": false,
+      "title": "미국 11월 댈러스 연은 제조업지수",
+      "result": "일반활동지수 6.8(10월 13.4, 전망 10.1~10.2 하회), 생산 4.4·신규 주문 -1.0으로 둔화."
+     },
+     {
+      "chip": "매크로 지표",
+      "cls": "tag-macro",
+      "star": false,
+      "title": "일본 10월 실업률",
+      "result": "실업률 2.4%로 전월과 동일, 유효구인배율 1.19배 유지."
+     },
+     {
+      "chip": "매크로 지표",
+      "cls": "tag-macro",
+      "star": false,
+      "title": "한국 11월 수출입 동향",
+      "result": "수출 $1,216.4억(+100.2%) 역대 최대, 무역수지 $486.1억 흑자."
+     },
+     {
+      "chip": "매크로 지표",
+      "cls": "tag-macro",
+      "star": false,
+      "title": "중국 11월 RatingDog(구 차이신) 제조업 PMI",
+      "result": "RatingDog 제조업 PMI 51.6(전월 52.0)으로 12개월 연속 확장, 신규·수출 주문 증가세 둔화."
+     },
+     {
+      "chip": "주요 이벤트·발언",
+      "cls": "tag-event",
+      "star": true,
+      "title": "AWS re:Invent 2026 개발자 기조연설",
+      "result": "새 AWS 앰플리파이·공유 키로 크루·프로젝트 C2 공개."
+     },
+     {
+      "chip": "매크로 지표",
+      "cls": "tag-macro",
+      "star": false,
+      "title": "유로존 11월 제조업 PMI 확정치",
+      "result": "제조업 PMI 확정치 53.0(속보치 52.9·10월 52.7)으로 54개월 최고."
+     },
+     {
+      "chip": "매크로 지표",
+      "cls": "tag-macro",
+      "star": false,
+      "title": "영국 11월 제조업 PMI 확정치",
+      "result": "제조업 PMI 확정치 53.0(속보치 52.7·10월 52.8)으로 5월 이후 최고."
+     },
+     {
+      "chip": "매크로 지표",
+      "cls": "tag-macro",
+      "star": true,
+      "title": "유로존 11월 소비자물가(CPI) 속보치",
+      "result": "CPI 속보치 전년 대비 3.7%(10월 4.0%, 전망 3.8~3.9% 하회), 근원 2.4%."
+     },
+     {
+      "chip": "매크로 지표",
+      "cls": "tag-macro",
+      "star": false,
+      "title": "미국 11월 S&P 글로벌 제조업 PMI 확정치",
+      "result": "제조업 PMI 확정치 53.8(속보치 54.5·10월 54.9)로 3월 이후 가장 약한 확장."
      }
     ]
    }
