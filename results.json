@@ -1,126 +1,8 @@
 [
  {
   "title": "최근 7일",
-  "range": "12.03~12.09",
+  "range": "12.04~12.10",
   "days": [
-   {
-    "date": "12.03",
-    "wd": "목요일",
-    "items": [
-     {
-      "chip": "주요 이벤트·발언",
-      "cls": "tag-event",
-      "star": true,
-      "title": "AWS re:Invent 데이터·AI 기조연설",
-      "result": "Aurora 브랜칭·데이터 그룹·Iceberg 복제 미리보기, AWS Context 정식 출시, Claude AI Factories 온프레미스 공개."
-     },
-     {
-      "chip": "실적 발표",
-      "cls": "tag-earnings",
-      "star": false,
-      "title": "Zscaler FY27 1Q 실적(미국 장후)",
-      "result": "11월23일 앞당겨 발표."
-     },
-     {
-      "chip": "주요 이벤트·발언",
-      "cls": "tag-event",
-      "star": false,
-      "title": "한국 11월말 외환보유액",
-      "result": "외환보유액 4,492억6,000만달러로 전월比 +61억달러, 2022년 4월 이후 4년7개월 최대."
-     },
-     {
-      "chip": "실적 발표",
-      "cls": "tag-earnings",
-      "star": false,
-      "title": "Salesforce FY27 3Q 실적(미국 장후)",
-      "result": "매출 $116.3억(+13%), 조정 EPS $4.14 전망 상회."
-     },
-     {
-      "chip": "실적 발표",
-      "cls": "tag-earnings",
-      "star": false,
-      "title": "Snowflake FY27 3Q 실적(미국 장후)",
-      "result": "매출 $17.4억(+43.1%) 전망 상회, 조정 EPS $0.57 전망 $0.60 하회."
-     },
-     {
-      "chip": "주요 이벤트·발언",
-      "cls": "tag-event",
-      "star": true,
-      "title": "AWS re:Invent 2026 파트너 기조연설",
-      "result": "FDE 역량 22개 파트너로 시작, MAP를 AWS Transform에 통합·자금 승인 가속, Greenlight·Marketplace Agent Mode 제시."
-     },
-     {
-      "chip": "매크로 지표",
-      "cls": "tag-macro",
-      "star": false,
-      "title": "중국 11월 RatingDog(구 차이신) 서비스업 PMI",
-      "result": "RatingDog 서비스업 PMI 51.4로 10월 50.8에서 상승, 전망 상회."
-     },
-     {
-      "chip": "주요 이벤트·발언",
-      "cls": "tag-event",
-      "star": false,
-      "title": "2026년 가계금융복지조사 결과",
-      "result": "평균 자산 5억9,478만원(+4.9%), 순자산 4억9,799만원(+5.6%)."
-     },
-     {
-      "chip": "매크로 지표",
-      "cls": "tag-macro",
-      "star": false,
-      "title": "유로존 11월 서비스업 PMI 확정치",
-      "result": "서비스업 PMI 확정치 51.4로 속보치 51.2에서 상향, 전월과 동일."
-     },
-     {
-      "chip": "주요 이벤트·발언",
-      "cls": "tag-event",
-      "star": false,
-      "title": "미국 11월 챌린저 감원보고서",
-      "result": "감원 계획 75,321건으로 전월比 +71%, 11월 기준 2022년 이후 최대."
-     },
-     {
-      "chip": "실적 발표",
-      "cls": "tag-earnings",
-      "star": false,
-      "title": "Royal Bank of Canada FY26 4Q 실적(미국 장전, 예정)",
-      "result": "순이익 C$57.85억, 조정 EPS C$4.13으로 전망 C$4.14 소폭 하회."
-     },
-     {
-      "chip": "실적 발표",
-      "cls": "tag-earnings",
-      "star": false,
-      "title": "Toronto-Dominion Bank FY26 4Q 실적(미국 장전, 예정)",
-      "result": "순이익 C$42억, 조정 EPS C$2.44로 전망 C$2.49 하회."
-     },
-     {
-      "chip": "실적 발표",
-      "cls": "tag-earnings",
-      "star": false,
-      "title": "Kroger FY26 3Q 실적(미국 장전)",
-      "result": "매출 $348.7억, 조정 EPS $1.23 전망 상회."
-     },
-     {
-      "chip": "매크로 지표",
-      "cls": "tag-macro",
-      "star": false,
-      "title": "미국 주간 신규 실업수당 청구건수",
-      "result": "신규 실업수당 18만1,000건으로 1969년 5월 이후 최저, 전망 19만2,000~19만5,000건 하회."
-     },
-     {
-      "chip": "실적 발표",
-      "cls": "tag-earnings",
-      "star": false,
-      "title": "Dollar General FY26 3Q 실적(미국 장전)",
-      "result": "매출 $111.3억, EPS $1.49 전망 $1.41 상회."
-     },
-     {
-      "chip": "매크로 지표",
-      "cls": "tag-macro",
-      "star": false,
-      "title": "미국 11월 S&P 글로벌 서비스업·합성 PMI 확정치",
-      "result": "서비스업 PMI 확정치 53.8, 합성 53.7로 속보치에서 하향."
-     }
-    ]
-   },
    {
     "date": "12.04",
     "wd": "금요일",
@@ -305,61 +187,54 @@
       "result": "미국 3분기 생산성·단위노동비용 수정치: 생산성 전기 대비 연율 +4.9%로 전망치(+4.5%)·속보치(+3.6%) 상회, 6년 만에 최고."
      }
     ]
+   },
+   {
+    "date": "12.09",
+    "wd": "수요일",
+    "items": [
+     {
+      "chip": "실적 발표",
+      "cls": "tag-earnings",
+      "star": false,
+      "title": "Synopsys FY26 4Q 실적(미국 장후)",
+      "result": "매출 26.1억달러(약 3조 4,500억원, 1달러=1,320원 기준, 전년비 +16%)로 예상 25.6억달러 상회, 조정 EPS 4.42달러(예상 4.12달러)."
+     },
+     {
+      "chip": "실적 발표",
+      "cls": "tag-earnings",
+      "star": false,
+      "title": "lululemon FY26 3Q 실적(미국 장후, 예정)",
+      "result": "매출 23.4억달러(약 3조 900억원, 1달러=1,320원 기준, 전년비 -9%)로 예상 23.1억달러 소폭 상회, 조정 EPS 1.18달러(예상 0.99달러)."
+     },
+     {
+      "chip": "매크로 지표",
+      "cls": "tag-macro",
+      "star": false,
+      "title": "한국 3분기 국민소득(잠정)(GDP)",
+      "result": "3분기 실질 GDP 전기비 +1.1%(속보치 1.0%에서 0.1%p 상향)·전년비 +3.5%."
+     },
+     {
+      "chip": "매크로 지표",
+      "cls": "tag-macro",
+      "star": true,
+      "title": "중국 11월 소비자물가(CPI)·생산자물가(PPI)",
+      "result": "11월 CPI 전년비 +0.6%(예상 부합, 전월 0.7%), 근원 CPI +0.8%."
+     },
+     {
+      "chip": "실적 발표",
+      "cls": "tag-earnings",
+      "star": false,
+      "title": "Chewy FY26 3Q 실적(미국 장전)",
+      "result": "매출 33.8억달러(약 4조 4,600억원, 1달러=1,320원 기준, 전년비 +8.3%)로 예상 33.4억달러 상회, 조정 EPS 0.39달러(예상 0.38달러)."
+     }
+    ]
    }
   ]
  },
  {
   "title": "이전 7일",
-  "range": "11.26~12.02",
+  "range": "11.27~12.03",
   "days": [
-   {
-    "date": "11.26",
-    "wd": "목요일",
-    "items": [
-     {
-      "chip": "주요 이벤트·발언",
-      "cls": "tag-event",
-      "star": false,
-      "title": "미국 추수감사절(뉴욕증시 휴장)",
-      "result": "추수감사절로 뉴욕증시와 채권시장이 휴장했습니다."
-     },
-     {
-      "chip": "금리 결정",
-      "cls": "tag-rate",
-      "star": true,
-      "title": "한국은행 금통위(통화정책방향)",
-      "result": "기준금리를 연 3.00%에서 3.25%로 0.25%p 인상했습니다(5대 2, 올해 세 번째 인상)."
-     },
-     {
-      "chip": "매크로 지표",
-      "cls": "tag-macro",
-      "star": false,
-      "title": "미국 10월 신규주택판매",
-      "result": "10월 신규주택판매 연율 70.1만 건(+14.2%, 9월 61.4만 건으로 하향 수정)으로 컨센서스 64.5만~65.1만 건을 상회했습니다."
-     },
-     {
-      "chip": "매크로 지표",
-      "cls": "tag-macro",
-      "star": false,
-      "title": "미국 11월 미시간대 소비자심리지수 확정치",
-      "result": "신규 발표 없음 — 11월 확정치 51.5는 미국 시간 11월 20일 이미 발표돼 11-22 브리핑에서 보고를 마쳤습니다."
-     },
-     {
-      "chip": "주요 이벤트·발언",
-      "cls": "tag-event",
-      "star": false,
-      "title": "연준 베이지북",
-      "result": "12개 지역 중 8곳이 소폭~완만한 성장을 보고해 직전 9곳에서 줄었고, 4곳은 보합이었습니다."
-     },
-     {
-      "chip": "금리 결정",
-      "cls": "tag-rate",
-      "star": true,
-      "title": "ECB 통화정책회의 의사록(10/29 회의)",
-      "result": "10월 회의에서 다수 위원이 금리 인상을 지지할 수 있었다고 밝히며 매파적 기조를 드러냈습니다(수신금리 2.50% 동결 유지)."
-     }
-    ]
-   },
    {
     "date": "11.27",
     "wd": "금요일",
@@ -633,6 +508,124 @@
       "star": false,
       "title": "미국 11월 ADP 민간고용",
       "result": "+7만 6,000명(전망 로이터 8만 명·WSJ 7만 5,000명)."
+     }
+    ]
+   },
+   {
+    "date": "12.03",
+    "wd": "목요일",
+    "items": [
+     {
+      "chip": "주요 이벤트·발언",
+      "cls": "tag-event",
+      "star": true,
+      "title": "AWS re:Invent 데이터·AI 기조연설",
+      "result": "Aurora 브랜칭·데이터 그룹·Iceberg 복제 미리보기, AWS Context 정식 출시, Claude AI Factories 온프레미스 공개."
+     },
+     {
+      "chip": "실적 발표",
+      "cls": "tag-earnings",
+      "star": false,
+      "title": "Zscaler FY27 1Q 실적(미국 장후)",
+      "result": "11월23일 앞당겨 발표."
+     },
+     {
+      "chip": "주요 이벤트·발언",
+      "cls": "tag-event",
+      "star": false,
+      "title": "한국 11월말 외환보유액",
+      "result": "외환보유액 4,492억6,000만달러로 전월比 +61억달러, 2022년 4월 이후 4년7개월 최대."
+     },
+     {
+      "chip": "실적 발표",
+      "cls": "tag-earnings",
+      "star": false,
+      "title": "Salesforce FY27 3Q 실적(미국 장후)",
+      "result": "매출 $116.3억(+13%), 조정 EPS $4.14 전망 상회."
+     },
+     {
+      "chip": "실적 발표",
+      "cls": "tag-earnings",
+      "star": false,
+      "title": "Snowflake FY27 3Q 실적(미국 장후)",
+      "result": "매출 $17.4억(+43.1%) 전망 상회, 조정 EPS $0.57 전망 $0.60 하회."
+     },
+     {
+      "chip": "주요 이벤트·발언",
+      "cls": "tag-event",
+      "star": true,
+      "title": "AWS re:Invent 2026 파트너 기조연설",
+      "result": "FDE 역량 22개 파트너로 시작, MAP를 AWS Transform에 통합·자금 승인 가속, Greenlight·Marketplace Agent Mode 제시."
+     },
+     {
+      "chip": "매크로 지표",
+      "cls": "tag-macro",
+      "star": false,
+      "title": "중국 11월 RatingDog(구 차이신) 서비스업 PMI",
+      "result": "RatingDog 서비스업 PMI 51.4로 10월 50.8에서 상승, 전망 상회."
+     },
+     {
+      "chip": "주요 이벤트·발언",
+      "cls": "tag-event",
+      "star": false,
+      "title": "2026년 가계금융복지조사 결과",
+      "result": "평균 자산 5억9,478만원(+4.9%), 순자산 4억9,799만원(+5.6%)."
+     },
+     {
+      "chip": "매크로 지표",
+      "cls": "tag-macro",
+      "star": false,
+      "title": "유로존 11월 서비스업 PMI 확정치",
+      "result": "서비스업 PMI 확정치 51.4로 속보치 51.2에서 상향, 전월과 동일."
+     },
+     {
+      "chip": "주요 이벤트·발언",
+      "cls": "tag-event",
+      "star": false,
+      "title": "미국 11월 챌린저 감원보고서",
+      "result": "감원 계획 75,321건으로 전월比 +71%, 11월 기준 2022년 이후 최대."
+     },
+     {
+      "chip": "실적 발표",
+      "cls": "tag-earnings",
+      "star": false,
+      "title": "Royal Bank of Canada FY26 4Q 실적(미국 장전, 예정)",
+      "result": "순이익 C$57.85억, 조정 EPS C$4.13으로 전망 C$4.14 소폭 하회."
+     },
+     {
+      "chip": "실적 발표",
+      "cls": "tag-earnings",
+      "star": false,
+      "title": "Toronto-Dominion Bank FY26 4Q 실적(미국 장전, 예정)",
+      "result": "순이익 C$42억, 조정 EPS C$2.44로 전망 C$2.49 하회."
+     },
+     {
+      "chip": "실적 발표",
+      "cls": "tag-earnings",
+      "star": false,
+      "title": "Kroger FY26 3Q 실적(미국 장전)",
+      "result": "매출 $348.7억, 조정 EPS $1.23 전망 상회."
+     },
+     {
+      "chip": "매크로 지표",
+      "cls": "tag-macro",
+      "star": false,
+      "title": "미국 주간 신규 실업수당 청구건수",
+      "result": "신규 실업수당 18만1,000건으로 1969년 5월 이후 최저, 전망 19만2,000~19만5,000건 하회."
+     },
+     {
+      "chip": "실적 발표",
+      "cls": "tag-earnings",
+      "star": false,
+      "title": "Dollar General FY26 3Q 실적(미국 장전)",
+      "result": "매출 $111.3억, EPS $1.49 전망 $1.41 상회."
+     },
+     {
+      "chip": "매크로 지표",
+      "cls": "tag-macro",
+      "star": false,
+      "title": "미국 11월 S&P 글로벌 서비스업·합성 PMI 확정치",
+      "result": "서비스업 PMI 확정치 53.8, 합성 53.7로 속보치에서 하향."
      }
     ]
    }
