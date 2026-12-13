@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아이들 학사 일정</title>
+<meta name="description" content="세화여고·경원중 학사 일정을 한눈에 보는 가족 공유 페이지">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="아이들 학사 일정">
+<meta property="og:description" content="세화여고·경원중 학사 일정을 한눈에 보는 가족 공유 페이지">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f6f4ef;
+    --surface: #ffffff;
+    --ink: #1c1a17;
+    --muted: #6b665e;
+    --line: #e4ded2;
+    --accent: #b3541e;
+    --sehwa-bg: #fbe9ec;  --sehwa-ink: #9c2b3f;
+    --gyeongwon-bg: #e3ecfb; --gyeongwon-ink: #2456a6;
+    --exam: #c0392b; --break: #1e7d6b; --event: #2456a6; --ceremony: #6c3fa0;
+    --exam-bg: #fbe9e7; --break-bg: #e2f2ee; --event-bg: #e3ecfb; --ceremony-bg: #efe7f8;
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: light; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+      "Malgun Gothic", "Noto Sans KR", sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 28px 18px 48px; }
+
+  header h1 { font-size: 30px; line-height: 1.25; margin: 0 0 6px; letter-spacing: -0.02em; }
+  .updated { color: var(--muted); font-size: 14px; margin: 0; }
+
+  h2.section { font-size: 15px; color: var(--muted); margin: 30px 0 10px; font-weight: 700; letter-spacing: 0.04em; }
+
+  /* 다음 일정 */
+  .next-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 5px solid var(--accent);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(60, 48, 30, 0.06);
+  }
+  .next-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .dday {
+    background: var(--accent); color: #ffffff;
+    font-size: 14px; font-weight: 800;
+    padding: 2px 10px; border-radius: 999px;
+  }
+  .dday.ongoing { background: #1e7d6b; }
+  .next-date { font-size: 16px; font-weight: 700; color: var(--accent); }
+  .next-title { font-size: 26px; line-height: 1.3; font-weight: 800; margin: 2px 0 10px; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+  .next-empty { color: var(--muted); margin: 4px 0; }
+
+  /* 배지 */
+  .badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .badge {
+    display: inline-block; font-size: 13px; font-weight: 700;
+    padding: 2px 9px; border-radius: 999px; line-height: 1.5;
+    background: #efece5; color: var(--ink);
+  }
+  .badge.school-sehwa { background: var(--sehwa-bg); color: var(--sehwa-ink); }
+  .badge.school-gyeongwon { background: var(--gyeongwon-bg); color: var(--gyeongwon-ink); }
+  .badge.cat-exam { background: var(--exam-bg); color: var(--exam); }
+  .badge.cat-break { background: var(--break-bg); color: var(--break); }
+  .badge.cat-event { background: var(--event-bg); color: var(--event); }
+  .badge.cat-ceremony { background: var(--ceremony-bg); color: var(--ceremony); }
+  .badge.tentative { background: #fdf3d7; color: #8a6d1a; border: 1px dashed #d9b94a; padding: 1px 8px; }
+  .badge.past { background: #eceae6; color: var(--muted); }
+
+  .note { margin: 10px 0 0; font-size: 15px; color: #3d3933; overflow-wrap: anywhere; }
+  .source { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+
+  /* 필터 */
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 26px 0 4px; }
+  .filters button, .toggle-past, .retry {
+    font: inherit; font-size: 16px; font-weight: 700;
+    background: var(--surface); color: var(--ink);
+    border: 1.5px solid var(--line); border-radius: 999px;
+    padding: 8px 18px; cursor: pointer; min-height: 44px;
+  }
+  .filters button[aria-pressed="true"] {
+    background: var(--ink); color: #ffffff; border-color: var(--ink);
+  }
+  .filters button:focus-visible, .toggle-past:focus-visible, .retry:focus-visible {
+    outline: 3px solid var(--accent); outline-offset: 2px;
+  }
+  .count { color: var(--muted); font-size: 14px; margin: 10px 2px 0; }
+
+  /* 타임라인 */
+  ul.timeline { list-style: none; margin: 12px 0 0; padding: 0; }
+  ul.timeline li {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 5px solid #cfc8b8;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+  }
+  ul.timeline li.cat-exam { border-left-color: var(--exam); }
+  ul.timeline li.cat-break { border-left-color: var(--break); }
+  ul.timeline li.cat-event { border-left-color: var(--event); }
+  ul.timeline li.cat-ceremony { border-left-color: var(--ceremony); }
+  ul.timeline li.is-past { opacity: 0.62; }
+  .item-date { font-size: 15px; font-weight: 700; color: var(--accent); margin: 0 0 4px; }
+  .item-date .rel { color: var(--muted); font-weight: 600; }
+  .item-title { font-size: 20px; font-weight: 800; line-height: 1.35; margin: 4px 0 8px; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+
+  .toggle-row { text-align: center; margin-top: 18px; }
+  .toggle-past[aria-pressed="true"] { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+
+  .state {
+    background: var(--surface); border: 1px dashed var(--line);
+    border-radius: 12px; padding: 26px 20px; text-align: center;
+    color: var(--muted); margin-top: 16px;
+  }
+  .state p { margin: 0 0 6px; }
+  .state .retry { margin-top: 10px; }
+
+  footer { margin-top: 36px; color: var(--muted); font-size: 13px; text-align: center; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>아이들 학사 일정</h1>
+    <p class="updated" id="updated" hidden></p>
+  </header>
+
+  <main>
+    <h2 class="section">다음 일정</h2>
+    <section class="next-card" id="next-card" aria-live="polite">
+      <p class="next-empty" id="next-empty">일정을 불러오는 중…</p>
+      <div id="next-body" hidden>
+        <div class="next-top">
+          <span class="dday" id="next-dday"></span>
+          <span class="next-date" id="next-date"></span>
+        </div>
+        <p class="next-title" id="next-title"></p>
+        <div class="badges" id="next-badges"></div>
+        <p class="note" id="next-note" hidden></p>
+        <p class="source" id="next-source" hidden></p>
+      </div>
+    </section>
+
+    <div class="filters" role="group" aria-label="학교 필터">
+      <button type="button" data-filter="all" aria-pressed="true">전체</button>
+      <button type="button" data-filter="sehwa" aria-pressed="false">세화여고</button>
+      <button type="button" data-filter="gyeongwon" aria-pressed="false">경원중</button>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+
+    <h2 class="section">일정 목록</h2>
+    <div class="state" id="state" hidden>
+      <p id="state-text"></p>
+      <button type="button" class="retry" id="retry" hidden>다시 시도</button>
+    </div>
+    <ul class="timeline" id="timeline"></ul>
+
+    <div class="toggle-row" id="toggle-row" hidden>
+      <button type="button" class="toggle-past" id="toggle-past" aria-pressed="false"></button>
+    </div>
+  </main>
+
+  <footer>날짜가 확정되지 않은 일정은 “예정(미확정)”으로 표시됩니다.</footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var SCHOOLS = { sehwa: "세화여고", gyeongwon: "경원중" };
+  var CATEGORIES = {
+    exam: "시험",
+    break: "방학·휴업",
+    event: "행사·신청",
+    ceremony: "식·행사"
+  };
+  var WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
+  var DAY_MS = 24 * 60 * 60 * 1000;
+  var PAST_HIDE_AFTER_DAYS = 7;
+
+  var state = { events: [], filter: "all", showPast: false, loaded: false };
+
+  var els = {
+    updated: document.getElementById("updated"),
+    nextEmpty: document.getElementById("next-empty"),
+    nextBody: document.getElementById("next-body"),
+    nextDday: document.getElementById("next-dday"),
+    nextDate: document.getElementById("next-date"),
+    nextTitle: document.getElementById("next-title"),
+    nextBadges: document.getElementById("next-badges"),
+    nextNote: document.getElementById("next-note"),
+    nextSource: document.getElementById("next-source"),
+    count: document.getElementById("count"),
+    state: document.getElementById("state"),
+    stateText: document.getElementById("state-text"),
+    retry: document.getElementById("retry"),
+    timeline: document.getElementById("timeline"),
+    toggleRow: document.getElementById("toggle-row"),
+    togglePast: document.getElementById("toggle-past"),
+    filterButtons: Array.prototype.slice.call(
+      document.querySelectorAll(".filters button[data-filter]")
+    )
+  };
+
+  /* 오늘 날짜는 한국 시간(Asia/Seoul) 기준으로 잡는다.
+     달력 날짜끼리만 비교하므로 UTC 자정 값으로 다룬다. */
+  function todayMs() {
+    var parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit"
+    }).formatToParts(new Date());
+    var y, m, d;
+    parts.forEach(function (p) {
+      if (p.type === "year") y = +p.value;
+      if (p.type === "month") m = +p.value;
+      if (p.type === "day") d = +p.value;
+    });
+    return Date.UTC(y, m - 1, d);
+  }
+  var TODAY = todayMs();
+
+  function parseDate(value) {
+    if (typeof value !== "string") return null;
+    var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value.trim());
+    if (!match) return null;
+    var ms = Date.UTC(+match[1], +match[2] - 1, +match[3]);
+    var dt = new Date(ms);
+    if (dt.getUTCFullYear() !== +match[1] ||
+        dt.getUTCMonth() !== +match[2] - 1 ||
+        dt.getUTCDate() !== +match[3]) return null;
+    return ms;
+  }
+
+  function normalize(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    var start = parseDate(raw.startDate);
+    if (start === null || typeof raw.title !== "string" || !raw.title.trim()) return null;
+    var end = parseDate(raw.endDate);
+    if (end === null || end < start) end = start;
+    return {
+      id: raw.id,
+      school: typeof raw.school === "string" ? raw.school : "",
+      title: raw.title.trim(),
+      category: typeof raw.category === "string" ? raw.category : "",
+      start: start,
+      end: end,
+      note: typeof raw.note === "string" && raw.note.trim() ? raw.note.trim() : null,
+      sourceLabel: typeof raw.sourceLabel === "string" && raw.sourceLabel.trim()
+        ? raw.sourceLabel.trim() : null,
+      tentative: raw.tentative === true
+    };
+  }
+
+  function fmtDate(ms) {
+    var dt = new Date(ms);
+    var base = (dt.getUTCMonth() + 1) + "월 " + dt.getUTCDate() + "일 (" +
+      WEEKDAYS[dt.getUTCDay()] + ")";
+    if (dt.getUTCFullYear() !== new Date(TODAY).getUTCFullYear()) {
+      return dt.getUTCFullYear() + "년 " + base;
+    }
+    return base;
+  }
+
+  function fmtRange(ev) {
+    if (ev.start === ev.end) return fmtDate(ev.start);
+    return fmtDate(ev.start) + " ~ " + fmtDate(ev.end);
+  }
+
+  function isOngoing(ev) { return ev.start <= TODAY && TODAY <= ev.end; }
+  function isPast(ev) { return ev.end < TODAY; }
+  function isHiddenPast(ev) { return ev.end < TODAY - PAST_HIDE_AFTER_DAYS * DAY_MS; }
+
+  function relLabel(ev) {
+    if (isOngoing(ev)) return ev.start === ev.end ? "오늘" : "진행 중";
+    if (isPast(ev)) return "지난 일정";
+    var diff = Math.round((ev.start - TODAY) / DAY_MS);
+    if (diff === 1) return "내일";
+    return "D-" + diff;
+  }
+
+  function schoolLabel(ev) { return SCHOOLS[ev.school] || ev.school || "학교 미상"; }
+  function categoryLabel(ev) { return CATEGORIES[ev.category] || ev.category || "일정"; }
+
+  function makeBadge(text, className) {
+    var span = document.createElement("span");
+    span.className = "badge" + (className ? " " + className : "");
+    span.textContent = text;
+    return span;
+  }
+
+  function fillBadges(container, ev, includePast) {
+    container.textContent = "";
+    container.appendChild(makeBadge(schoolLabel(ev),
+      SCHOOLS[ev.school] ? "school-" + ev.school : ""));
+    container.appendChild(makeBadge(categoryLabel(ev),
+      CATEGORIES[ev.category] ? "cat-" + ev.category : ""));
+    if (ev.tentative) container.appendChild(makeBadge("예정(미확정)", "tentative"));
+    if (includePast && isPast(ev)) container.appendChild(makeBadge("지난 일정", "past"));
+  }
+
+  function filteredEvents() {
+    return state.events.filter(function (ev) {
+      return state.filter === "all" || ev.school === state.filter;
+    });
+  }
+
+  /* 다음 일정: 진행 중인 일정 중 가장 먼저 끝나는 것,
+     없으면 가장 가까운 미래 일정. 필터를 함께 적용한다. */
+  function pickNext(list) {
+    var ongoing = list.filter(isOngoing).sort(function (a, b) {
+      return a.end - b.end || a.start - b.start;
+    });
+    if (ongoing.length) return ongoing[0];
+    var upcoming = list.filter(function (ev) { return ev.start > TODAY; })
+      .sort(function (a, b) { return a.start - b.start || a.end - b.end; });
+    return upcoming.length ? upcoming[0] : null;
+  }
+
+  function renderNext(list) {
+    var ev = state.loaded ? pickNext(list) : null;
+    if (!ev) {
+      els.nextBody.hidden = true;
+      els.nextEmpty.hidden = false;
+      els.nextEmpty.textContent = !state.loaded
+        ? "일정을 불러오는 중…"
+        : "다가오는 일정이 없습니다.";
+      return;
+    }
+    els.nextEmpty.hidden = true;
+    els.nextBody.hidden = false;
+    var ongoing = isOngoing(ev);
+    els.nextDday.textContent = ongoing
+      ? (ev.start === ev.end ? "오늘" : "진행 중")
+      : relLabel(ev);
+    els.nextDday.className = "dday" + (ongoing ? " ongoing" : "");
+    els.nextDate.textContent = fmtRange(ev);
+    els.nextTitle.textContent = ev.title;
+    fillBadges(els.nextBadges, ev, false);
+    els.nextNote.hidden = !ev.note;
+    els.nextNote.textContent = ev.note || "";
+    els.nextSource.hidden = !ev.sourceLabel;
+    els.nextSource.textContent = ev.sourceLabel ? "출처: " + ev.sourceLabel : "";
+  }
+
+  function renderList(list) {
+    var hiddenPast = list.filter(isHiddenPast);
+    var visible = list.filter(function (ev) {
+      return state.showPast || !isHiddenPast(ev);
+    });
+
+    els.timeline.textContent = "";
+    visible.forEach(function (ev) {
+      var li = document.createElement("li");
+      if (CATEGORIES[ev.category]) li.className = "cat-" + ev.category;
+      if (isPast(ev)) li.classList.add("is-past");
+
+      var date = document.createElement("p");
+      date.className = "item-date";
+      var time = document.createElement("time");
+      time.setAttribute("datetime", new Date(ev.start).toISOString().slice(0, 10));
+      time.textContent = fmtRange(ev);
+      date.appendChild(time);
+      var rel = document.createElement("span");
+      rel.className = "rel";
+      rel.textContent = " · " + relLabel(ev);
+      date.appendChild(rel);
+      li.appendChild(date);
+
+      var title = document.createElement("p");
+      title.className = "item-title";
+      title.textContent = ev.title;
+      li.appendChild(title);
+
+      var badges = document.createElement("div");
+      badges.className = "badges";
+      fillBadges(badges, ev, true);
+      li.appendChild(badges);
+
+      if (ev.note) {
+        var note = document.createElement("p");
+        note.className = "note";
+        note.textContent = ev.note;
+        li.appendChild(note);
+      }
+      if (ev.sourceLabel) {
+        var source = document.createElement("p");
+        source.className = "source";
+        source.textContent = "출처: " + ev.sourceLabel;
+        li.appendChild(source);
+      }
+      els.timeline.appendChild(li);
+    });
+
+    if (state.loaded && visible.length === 0) {
+      els.state.hidden = false;
+      els.retry.hidden = true;
+      els.stateText.textContent = state.events.length === 0
+        ? "등록된 일정이 없습니다."
+        : hiddenPast.length > 0 && !state.showPast
+          ? "표시할 일정이 없습니다. 지난 일정은 아래 버튼으로 볼 수 있습니다."
+          : "이 학교의 일정이 없습니다.";
+    } else if (state.loaded) {
+      els.state.hidden = true;
+    }
+
+    if (state.loaded && hiddenPast.length > 0) {
+      els.toggleRow.hidden = false;
+      els.togglePast.setAttribute("aria-pressed", state.showPast ? "true" : "false");
+      els.togglePast.textContent = state.showPast
+        ? "지난 일정 숨기기"
+        : "지난 일정 보기 (" + hiddenPast.length + "건)";
+    } else {
+      els.toggleRow.hidden = true;
+    }
+
+    if (state.loaded) {
+      var label = state.filter === "all" ? "전체" : schoolLabel({ school: state.filter });
+      els.count.textContent = label + " 일정 " + visible.length + "건 표시 중" +
+        (hiddenPast.length > 0 && !state.showPast
+          ? " (지난 일정 " + hiddenPast.length + "건 숨김)" : "");
+    } else {
+      els.count.textContent = "";
+    }
+  }
+
+  function render() {
+    var list = filteredEvents();
+    renderNext(list);
+    renderList(list);
+  }
+
+  function showError() {
+    state.loaded = false;
+    els.nextBody.hidden = true;
+    els.nextEmpty.hidden = false;
+    els.nextEmpty.textContent = "일정을 불러오지 못했습니다.";
+    els.state.hidden = false;
+    els.stateText.textContent =
+      "일정 데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.";
+    els.retry.hidden = false;
+    els.timeline.textContent = "";
+    els.toggleRow.hidden = true;
+    els.count.textContent = "";
+  }
+
+  function showUpdated(generatedAt) {
+    var dt = typeof generatedAt === "string" ? new Date(generatedAt) : null;
+    if (!dt || isNaN(dt.getTime())) {
+      els.updated.hidden = true;
+      return;
+    }
+    var text = new Intl.DateTimeFormat("ko-KR", {
+      timeZone: "Asia/Seoul",
+      year: "numeric", month: "long", day: "numeric",
+      hour: "numeric", minute: "2-digit"
+    }).format(dt);
+    els.updated.textContent = "마지막 업데이트: " + text;
+    els.updated.hidden = false;
+  }
+
+  function load() {
+    state.loaded = false;
+    els.state.hidden = true;
+    els.nextEmpty.hidden = false;
+    els.nextEmpty.textContent = "일정을 불러오는 중…";
+    els.nextBody.hidden = true;
+    fetch("events.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        var raw = data && Array.isArray(data.events) ? data.events : [];
+        state.events = raw.map(normalize).filter(Boolean).sort(function (a, b) {
+          return a.start - b.start || a.end - b.end ||
+            schoolLabel(a).localeCompare(schoolLabel(b), "ko");
+        });
+        state.loaded = true;
+        showUpdated(data && data.generatedAt);
+        render();
+      })
+      .catch(showError);
+  }
+
+  els.filterButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.filter = btn.getAttribute("data-filter");
+      els.filterButtons.forEach(function (b) {
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      render();
+    });
+  });
+
+  els.togglePast.addEventListener("click", function () {
+    state.showPast = !state.showPast;
+    render();
+  });
+
+  els.retry.addEventListener("click", load);
+
+  load();
+})();
+</script>
+</body>
+</html>
