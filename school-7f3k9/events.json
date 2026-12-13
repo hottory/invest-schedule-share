@@ -1,0 +1,137 @@
+{
+  "events": [
+    {
+      "category": "event",
+      "endDate": "2026-12-13",
+      "id": 1,
+      "note": "전학년 스포츠 강좌(여자 농구·축구, 배드민턴, 남자 축구, 남자 농구). e-알리미 선착순 신청 12/8 23:00~12/13 24:00, 최대 2개 강좌. 운영 2027-01-08~01-26.",
+      "school": "gyeongwon",
+      "sourceLabel": "가정통신문 2026-12-07",
+      "startDate": "2026-12-08",
+      "tentative": false,
+      "title": "방과후학교 제4기 수강신청"
+    },
+    {
+      "category": "exam",
+      "endDate": "2026-12-15",
+      "id": 2,
+      "note": "2학년, 등교 07:50. 12/9(수) 영어II·문학 / 12/10(목) 물질과에너지·동아시아역사기행·생물의유전·도시의미래탐구 / 12/11(금) 행성우주과학·경제·역학과에너지·인문학과윤리 / 12/14(월) 일본어·중국어·정보·미적분II·주제탐구독서 / 12/15(화) 인공지능수학·경제수학·세계문화와영어. 교시 시간 조정: 1교시 08:20~09:10, 2교시 09:40~10:30, 3교시 11:00~11:50, 4교시 12:20~13:10. 서술형 점수 확인 12/16, 이의신청 12/21~23, 성적통지표 12/24.",
+      "school": "sehwa",
+      "sourceLabel": "가정통신문 2026-11-17·2026-12-04",
+      "startDate": "2026-12-09",
+      "tentative": false,
+      "title": "2학기 기말고사"
+    },
+    {
+      "category": "exam",
+      "endDate": "2026-12-16",
+      "id": 3,
+      "note": "1·2학년. 12/14(월) 역사·수학 / 12/15(화) 과학·국어 / 12/16(수) 도덕·영어. 조회 08:30~08:40, 1교시 09:00~09:45, 2교시 10:00~10:45. 성적이의 신청 12/17~12/23.",
+      "school": "gyeongwon",
+      "sourceLabel": "가정통신문 2026-11-24",
+      "startDate": "2026-12-14",
+      "tentative": false,
+      "title": "2학기 기말고사"
+    },
+    {
+      "category": "exam",
+      "endDate": "2026-12-23",
+      "id": 4,
+      "note": "2학기 기말고사(1·2학년) 성적이의 신청기간.",
+      "school": "gyeongwon",
+      "sourceLabel": "가정통신문 2026-11-24",
+      "startDate": "2026-12-17",
+      "tentative": false,
+      "title": "기말고사 성적 이의신청"
+    },
+    {
+      "category": "break",
+      "endDate": "2026-12-18",
+      "id": 5,
+      "note": "전교생. 신입학 면접 전형은 실시하지 않게 됐으나 재량휴업일은 당초 계획대로 실시.",
+      "school": "sehwa",
+      "sourceLabel": "가정통신문 2026-12-11",
+      "startDate": "2026-12-17",
+      "tentative": false,
+      "title": "12월 재량휴업일"
+    },
+    {
+      "category": "exam",
+      "endDate": "2026-12-23",
+      "id": 6,
+      "note": "2학년 기말고사. 서술형 점수 확인 12/16(수), 체크리스트 배부 12/21(월). 기말고사 성적통지표 배부 12/24(목), 학기말 종합 성적통지표 배부 12/30(수).",
+      "school": "sehwa",
+      "sourceLabel": "가정통신문 2026-11-17",
+      "startDate": "2026-12-21",
+      "tentative": false,
+      "title": "기말고사 성적 이의신청"
+    },
+    {
+      "category": "event",
+      "endDate": null,
+      "id": 7,
+      "note": null,
+      "school": "sehwa",
+      "sourceLabel": "세화여고 2026 연간학사일정",
+      "startDate": "2026-12-24",
+      "tentative": false,
+      "title": "합창제"
+    },
+    {
+      "category": "break",
+      "endDate": null,
+      "id": 8,
+      "note": "학사일정표의 수업 없는 날부터 추정",
+      "school": "gyeongwon",
+      "sourceLabel": "경원중 2026 학사일정표",
+      "startDate": "2026-12-28",
+      "tentative": true,
+      "title": "겨울방학 시작"
+    },
+    {
+      "category": "break",
+      "endDate": null,
+      "id": 9,
+      "note": null,
+      "school": "sehwa",
+      "sourceLabel": "세화여고 2026 연간학사일정",
+      "startDate": "2026-12-31",
+      "tentative": false,
+      "title": "겨울방학식"
+    },
+    {
+      "category": "ceremony",
+      "endDate": null,
+      "id": 10,
+      "note": null,
+      "school": "gyeongwon",
+      "sourceLabel": "경원중 2026 학사일정표",
+      "startDate": "2027-01-07",
+      "tentative": false,
+      "title": "졸업식·종업식"
+    },
+    {
+      "category": "ceremony",
+      "endDate": null,
+      "id": 11,
+      "note": null,
+      "school": "sehwa",
+      "sourceLabel": "세화여고 2026 연간학사일정",
+      "startDate": "2027-02-04",
+      "tentative": false,
+      "title": "졸업식"
+    },
+    {
+      "category": "ceremony",
+      "endDate": null,
+      "id": 12,
+      "note": null,
+      "school": "sehwa",
+      "sourceLabel": "세화여고 2026 연간학사일정",
+      "startDate": "2027-02-05",
+      "tentative": false,
+      "title": "종업식"
+    }
+  ],
+  "generatedAt": "2026-12-13T15:46:38+09:00"
+}
