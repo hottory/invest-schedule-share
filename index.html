@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="ko">
   <head>
+<script>if(location.hostname==="hottory.github.io"){location.replace("https://invest.techxmoney.com/"+location.search+location.hash);}</script>
+
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
@@ -9,14 +11,14 @@
     <meta property="og:type" content="website" />
     <meta property="og:title" content="글로벌 투자 일정 — 테크 x 머니" />
     <meta property="og:description" content="FOMC · 금리 결정 · 빅테크 실적 · 경제지표 — 향후 2주 일정을 한눈에 확인하세요." />
-    <meta property="og:image" content="https://hottory.github.io/invest-schedule-share/banner.jpg" />
+    <meta property="og:image" content="https://invest.techxmoney.com/banner.jpg" />
     <meta name="description" content="FOMC·금리 결정부터 빅테크 실적·주요 경제지표까지 — 향후 2주 글로벌 투자 일정을 한눈에 확인하고 캘린더에 바로 추가하세요." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="투자 인사이트 테크 x 머니" />
     <meta property="og:title" content="📅 글로벌 투자 일정 — 테크 x 머니" />
     <meta property="og:description" content="FOMC · 금리 결정 · 빅테크 실적 · 경제지표 — 향후 2주 일정을 한눈에. 눌러서 상세를 확인하고 캘린더에 바로 추가하세요." />
-    <meta property="og:url" content="https://hottory.github.io/invest-schedule-share/" />
-    <meta property="og:image" content="https://hottory.github.io/invest-schedule-share/og-image.png" />
+    <meta property="og:url" content="https://invest.techxmoney.com/" />
+    <meta property="og:image" content="https://invest.techxmoney.com/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -399,7 +401,7 @@
 </head>
   <body>
     <main class="wrap">
-      <img class="top-banner" src="https://hottory.github.io/invest-schedule-share/banner.jpg" alt="글로벌 투자 일정 — 테크 x 머니. FOMC · 금리 결정 · 빅테크 실적 · 경제지표, 향후 2주 일정을 한눈에 확인하세요." />
+      <img class="top-banner" src="https://invest.techxmoney.com/banner.jpg" alt="글로벌 투자 일정 — 테크 x 머니. FOMC · 금리 결정 · 빅테크 실적 · 경제지표, 향후 2주 일정을 한눈에 확인하세요." />
       <!-- 일정이 있는 경우 -->
       <section class="card" id="eventCard" hidden>
         <span class="label">
@@ -491,7 +493,7 @@
         <h2>📅 전체 일정 구독하기</h2>
         <p class="sub-lead">전체 투자 일정을 내 캘린더에 한 번만 등록하면, 새 일정이 추가될 때마다 자동으로 반영돼요. 아래 구독 주소를 복사해 사용 중인 캘린더에 등록해 주세요.</p>
         <div class="sub-url-row">
-          <span class="sub-url" id="subscribeUrl">https://hottory.github.io/invest-schedule-share/invest-schedule.ics</span>
+          <span class="sub-url" id="subscribeUrl">https://invest.techxmoney.com/invest-schedule.ics</span>
           <button type="button" class="sub-copy-btn" id="subscribeCopyBtn">복사</button>
         </div>
         <ul class="sub-steps">
@@ -867,7 +869,7 @@
               var guide = document.getElementById("icsGuide");
               if (guide) guide.hidden = false;
               if (eventId) {
-                window.location.href = "https://hottory.github.io/invest-schedule-share/ics/" + encodeURIComponent(eventId) + ".ics";
+                window.location.href = "https://invest.techxmoney.com/ics/" + encodeURIComponent(eventId) + ".ics";
               } else {
                 downloadICS(ev);
               }
@@ -1242,7 +1244,7 @@
         var subscribeCopyBtn = document.getElementById("subscribeCopyBtn");
         if (subscribeCopyBtn) {
           subscribeCopyBtn.addEventListener("click", function () {
-            copyText("https://hottory.github.io/invest-schedule-share/invest-schedule.ics", "구독 주소가 복사됐어요");
+            copyText("https://invest.techxmoney.com/invest-schedule.ics", "구독 주소가 복사됐어요");
           });
         }
 
