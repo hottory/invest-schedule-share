@@ -396,6 +396,19 @@
       .res-line { font-size: 14px; line-height: 1.55; color: var(--ink); font-weight: 400; border-left: 3px solid var(--gold); padding-left: 10px; word-break: keep-all; overflow-wrap: break-word; }
       .res-insight { color: var(--gold); }
       .res-line.muted { color: var(--ink-3); font-weight: 500; border-left-color: var(--line); }
+
+      .ins-head { font-size: 19px; font-weight: 800; margin: 2px 0 4px; word-break: keep-all; }
+      .ins-sub { font-size: 14px; color: var(--ink-2); margin: 0 0 12px; }
+      .ins-card { display: block; background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin: 10px 0; color: var(--ink); text-decoration: none; }
+      .ins-card.top { border-color: var(--gold); padding: 18px; }
+      .ins-rank { display: inline-block; background: var(--gold); color: #1a1405; font-weight: 800; font-size: 12.5px; border-radius: 999px; padding: 2px 10px; }
+      .ins-rank.post { background: var(--surface); color: var(--ink-2); border: 1px solid var(--line); }
+      .ins-when { color: var(--gold); font-weight: 700; font-size: 14px; margin-left: 8px; }
+      .ins-title { font-size: 18px; font-weight: 800; margin: 8px 0 4px; word-break: keep-all; }
+      .ins-card.top .ins-title { font-size: 21px; }
+      .ins-sum { font-size: 14.5px; line-height: 1.6; color: var(--ink-2); word-break: keep-all; }
+      .ins-watch { font-size: 14px; margin-top: 8px; color: var(--accent); font-weight: 700; word-break: keep-all; }
+      .ins-sec { font-size: 15px; font-weight: 800; margin: 18px 0 2px; }
 </style>
   <script>window.goatcounter={path:"/invest"};</script><script data-goatcounter="https://techhanip.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -451,6 +464,15 @@
       </section>
 
       <!-- 다가오는 일정 목록 (id 없이 접속한 경우) -->
+
+      <!-- 핵심 이벤트 인사이트 (파일럿, insights.json 연동) -->
+      <section class="card" id="insightCard" hidden>
+        <p class="ins-head">이번 주, 시장을 흔들 이벤트</p>
+        <p class="ins-sub">일정 전부가 아니라 핵심만 골라, 왜 중요한지와 봐야 할 숫자를 정리해요. 발표 후 결과도 같은 페이지에 쌓여요.</p>
+        <div id="insightPre"></div>
+        <p class="ins-sec" id="insightPostHead" hidden>결과 누적</p>
+        <div id="insightPost"></div>
+      </section>
       <section class="card" id="listCard" hidden>
         <div class="tabs" role="tablist">
           <button type="button" class="tab-btn active" id="tabUpcoming" role="tab" aria-selected="true">다가오는 일정</button>
@@ -1327,6 +1349,39 @@
   close.onclick=function(){localStorage.setItem("addrNoticeDismissed","1");bar.remove();};
   bar.appendChild(copy);bar.appendChild(close);
   document.body.prepend(bar);
+})();
+</script>
+
+<script>
+(function () {
+  if (new URLSearchParams(location.search).get("id")) return;
+  function esc(t) { return String(t || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function card(ev) {
+    var a = document.createElement("a");
+    a.className = "ins-card" + (ev.rank === 1 ? " top" : "");
+    a.href = "/event/" + ev.slug + "/";
+    var rank = ev.rank ? '<span class="ins-rank">핵심 ' + ev.rank + '순위</span>' : '<span class="ins-rank post">결과</span>';
+    var watch = ev.status === "post"
+      ? '<div class="ins-watch">' + esc(ev.result) + " · " + esc(ev.verdict) + "</div>"
+      : '<div class="ins-watch">봐야 할 숫자: ' + esc(ev.watch) + "</div>";
+    a.innerHTML = rank + '<span class="ins-when">' + esc(ev.when) + '</span>'
+      + '<div class="ins-title">' + esc(ev.title) + "</div>"
+      + '<div class="ins-sum">' + esc(ev.summary) + "</div>" + watch;
+    return a;
+  }
+  fetch("/insights.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
+    var pre = d.events.filter(function (e) { return e.status === "pre"; }).sort(function (a, b) { return a.rank - b.rank; });
+    var post = d.events.filter(function (e) { return e.status === "post"; });
+    if (!pre.length && !post.length) return;
+    var preBox = document.getElementById("insightPre");
+    pre.forEach(function (ev) { preBox.appendChild(card(ev)); });
+    if (post.length) {
+      document.getElementById("insightPostHead").hidden = false;
+      var postBox = document.getElementById("insightPost");
+      post.forEach(function (ev) { postBox.appendChild(card(ev)); });
+    }
+    document.getElementById("insightCard").hidden = false;
+  }).catch(function () {});
 })();
 </script>
 </body>
